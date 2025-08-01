@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Girlfriend Day</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow-x: hidden;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      text-align: center;
+    }
+    video.bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 100%;
+      min-height: 100%;
+      z-index: -1;
+      object-fit: cover;
+    }
+    .hearts {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 2rem;
+      animation: float 6s linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+    .content {
+      position: relative;
+      padding-top: 100px;
+      z-index: 1;
+    }
+    .image-section img {
+      max-width: 90%;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+    .caption {
+      font-size: 1.2rem;
+      margin: 10px auto;
+      max-width: 90%;
+      background: rgba(0,0,0,0.4);
+      padding: 10px;
+      border-radius: 8px;
+    }
+    .letter {
+      margin: 40px auto;
+      max-width: 90%;
+      padding: 20px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 15px;
+      display: none;
+      white-space: pre-wrap;
+    }
+    .reveal-btn {
+      background: #ff5f95;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<video class="bg-video" autoplay loop muted>
+  <source src="background.mp4.mp4" type="video/mp4">
+</video>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="content">
+  <div class="image-section">
+    <img src="image1.jpg.jpg" alt="Image 1">
+    <div class="caption">
+      Hey, I know you’re kinda sad rn and Ik things between us aren’t as good as we want it to be, but I Love you and happy national girlfriend day meri jaan
+    </div>
+    <img src="image2.jpg.jpg" alt="Image 2">
+    <img src="image3.jpg.jpg" alt="Image 3">
+    <img src="image4.jpg.jpg" alt="Image 4">
+  </div>
+
+  <button class="reveal-btn" onclick="document.getElementById('letter').style.display='block'; this.style.display='none';">
+    💌 Click to Read My Letter
+  </button>
+
+  <div class="letter" id="letter">
+Happy National Girlfriend Day, ma princesse 🧸
+
+Boo… I don’t even know where to start, because no words ever feel like enough when it comes to you.
+
+You are, and always will be, my moon; gentle, beautiful, and constant. Even when everything else is chaos, even when the sky is cloudy or the night feels too long, you’re still up there glowing for me. Lighting my way. Guiding my heart back home. I don’t just look at you, I feel you. In every quiet moment, in every ache of missing you, in every small smile that sneaks across my face when I think about the way you laugh.
+
+Today isn’t just a day to celebrate you as not my girlfriend, it’s a reminder that loving you is one of the greatest things I’ve ever done. And even though things aren’t perfect right now, even if we’ve drifted a little like tides pulled apart by time or distance, I pray, from the deepest corners of my soul, that we find our way back to each other.
+
+Because you’re not just someone I love. You’re my person. My soft place to land. My peace. My flame. My smurfette, my tooth fairy. My forever in every language I could ever try to speak.
+
+I miss the way your voice calms the chaos in me. I miss the way you look at me like I matter, really matter, like I’m worth something. I miss us. I miss being able to call you mine without hesitation or pain attached to the thought. But even now, no matter what space or silence lies between us, I love you with the same depth, the same fire, the same prayer that one day, you’ll come back to me. Or I’ll find my way to you.
+
+I don’t know what the future holds. But I know I want it to be you.
+So on today I just want to remind you that you are loved. Deeply. Completely. Endlessly.
+
+Happy Girlfriend Day, ma princesse.
+You’ll always be my moon.
+
+With every piece of me,
+Yours Always, Sully
+  </div>
+</div>
+
+<script>
+  const heartsContainer = document.getElementById("hearts");
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "♥";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 2 + 1) + "rem";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    heartsContainer.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+  setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
